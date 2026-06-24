@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-aneforge"
+version = "0.1.0"
+description = "LangChain embeddings that run on the Apple Neural Engine, via ANEForge (no CoreML)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Spencer Bryngelson", email = "sbryngelson@gmail.com" }]
+keywords = ["langchain", "embeddings", "apple-neural-engine", "ane", "apple-silicon", "aneforge"]
+
+# aneforge reaches the ANE and pulls the encoder deps via its own extras; it runs
+# only on Apple Silicon macOS. langchain-core is the integration surface.
+dependencies = [
+    "langchain-core>=0.3",
+    "aneforge>=0.1.3",
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Operating System :: MacOS :: MacOS X",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/sbryngelson/langchain-aneforge"
+Repository = "https://github.com/sbryngelson/langchain-aneforge"
+"ANEForge" = "https://github.com/sbryngelson/ANEForge"
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_aneforge"]
+
+[tool.ruff]
+line-length = 120
